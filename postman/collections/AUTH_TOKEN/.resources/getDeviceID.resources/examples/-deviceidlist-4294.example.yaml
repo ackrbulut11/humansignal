@@ -1,0 +1,22 @@
+$kind: http-example
+name: /deviceidlist/4294
+request:
+  url: http://10.54.52.52:9998/ch-developer-service/user/deviceidlist/4294
+  method: GET
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Date: Fri, 01 Sep 2023 13:15:04 GMT
+    X-Content-Type-Options: nosniff
+    X-XSS-Protection: 1; mode=block
+    Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+    Pragma: no-cache
+    Expires: "0"
+    X-Frame-Options: DENY
+    Content-Length: "0"
+    Connection: close
+  body:
+    type: text
+    content: ""
+order: 1000

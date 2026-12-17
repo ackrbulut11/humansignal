@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: https://ch-edge-gateway.nardev.alb.albarakatech.com:30998/ch-developer-service/user/deviceidlist/2222
+method: GET
+scripts:
+  - type: afterResponse
+    code: "var url = pm.request.url.toString(); // İstek URL'sini al\r
+
+      var kullanici = url.split('/').pop(); // URL'yi '/' karakterine göre böler ve en sonuncu parçayı alır\r
+
+      // Alınan kullaniciId'yi Postman çevresel bir değişkene sakla\r
+
+      pm.environment.set(\"kullaniciId\", kullanici);\r
+
+      var jsonData = pm.response.text(); // Response verisini JSON olarak al\r
+
+      var ilkDeger = jsonData.match(/\"([^\"]+)\"/)[1];\r
+
+      \ // Alınan veriyi Postman çevresel bir değişkene sakla\r
+
+      pm.environment.set(\"deviceId\", ilkDeger);\r
+
+      \r\n"
+    language: text/javascript
+examples: ./.resources/getDeviceID.resources/examples
+order: 1000

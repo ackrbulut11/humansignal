@@ -1,0 +1,28 @@
+$kind: http-request
+url: https://eservicetest.albarakaturk.com.tr:33999/ocf-auth-server/auth/user/passcheck
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept: application/json
+  Cache-Control: no-cache
+body:
+  type: urlencoded
+  content:
+    - key: username
+      value: "{{kullaniciId}}"
+    - key: password
+      value: "123456"
+    - key: corporateUsername
+      value: neslihan
+      disabled: true
+    - key: phoneId
+      value: "{{deviceId}}"
+scripts:
+  - type: afterResponse
+    code: "var xAuthToken = pm.response.headers.get('x-auth-token');\r
+
+      // Alınan x-auth-token değerini çevresel değişkene sakla\r
+
+      pm.environment.set('xAuthToken', xAuthToken);"
+    language: text/javascript
+order: 2000

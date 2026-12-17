@@ -24,6 +24,8 @@
     <item name="setup_hands" type="id" />
     <item name="setup_label_kind" type="id" />
     <item name="setup_participant_code" type="id" />
+    <item name="setup_participant_check" type="id" />
+    <item name="setup_participant_status" type="id" />
     <item name="setup_placement" type="id" />
     <item name="setup_posture" type="id" />
     <item name="setup_start" type="id" />

@@ -1,0 +1,590 @@
+{
+  ".postman/resources.yaml": {
+    "mtime": 1797406713.3665814,
+    "seen": 1797423678.919198,
+    "ast_hash": "556015a82a1850c6f7a3bfe438321ea7",
+    "semantic_hash": "556015a82a1850c6f7a3bfe438321ea7"
+  },
+  "android/build.gradle.kts": {
+    "mtime": 1796206090.097126,
+    "seen": 1797423678.9192061,
+    "ast_hash": "a88a7215ac6a921662b6c3412e2a85e0",
+    "semantic_hash": "a88a7215ac6a921662b6c3412e2a85e0"
+  },
+  "android/gradlew": {
+    "mtime": 1796206090.100127,
+    "seen": 1797423678.91921,
+    "ast_hash": "f2d3d383787f61a4a99710ee8d780434",
+    "semantic_hash": "f2d3d383787f61a4a99710ee8d780434"
+  },
+  "android/research-app/build.gradle.kts": {
+    "mtime": 1796206090.1021285,
+    "seen": 1797423678.9192126,
+    "ast_hash": "0dbe3f50f799e6d61a983eec8c80cbae",
+    "semantic_hash": "0dbe3f50f799e6d61a983eec8c80cbae"
+  },
+  "android/research-app/src/debug/java/io/humansignal/research/DebugStopReceiver.kt": {
+    "mtime": 1796206090.1041272,
+    "seen": 1797423678.919215,
+    "ast_hash": "04809990cd6bd7a947a2f35ef1994dd9",
+    "semantic_hash": "04809990cd6bd7a947a2f35ef1994dd9"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/AppPrefs.kt": {
+    "mtime": 1796206090.1086373,
+    "seen": 1797423678.9192169,
+    "ast_hash": "ee2e73cb56f1ac720ef034c2ca6f4cc2",
+    "semantic_hash": "ee2e73cb56f1ac720ef034c2ca6f4cc2"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/ClockTestActivity.kt": {
+    "mtime": 1796206090.1096354,
+    "seen": 1797423678.9192193,
+    "ast_hash": "b2d2858f9db1bd69aadd96122d0ca1fd",
+    "semantic_hash": "b2d2858f9db1bd69aadd96122d0ca1fd"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/ConsentActivity.kt": {
+    "mtime": 1796206090.1096354,
+    "seen": 1797423678.919221,
+    "ast_hash": "c9827b020d03c5f8afb2a5ef3326a539",
+    "semantic_hash": "c9827b020d03c5f8afb2a5ef3326a539"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/InputTestActivity.kt": {
+    "mtime": 1796206090.1106348,
+    "seen": 1797423678.9192228,
+    "ast_hash": "f6e2def55b176ff6891f4cd8ccae462d",
+    "semantic_hash": "f6e2def55b176ff6891f4cd8ccae462d"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/LauncherActivity.kt": {
+    "mtime": 1796206090.1106348,
+    "seen": 1797423678.9192245,
+    "ast_hash": "64d5780261cd22068d1ff85e801ab50b",
+    "semantic_hash": "64d5780261cd22068d1ff85e801ab50b"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/LiveSensorActivity.kt": {
+    "mtime": 1796206090.1116354,
+    "seen": 1797423678.9192266,
+    "ast_hash": "5ad75540c036d9b7eec7cb8ce216e753",
+    "semantic_hash": "5ad75540c036d9b7eec7cb8ce216e753"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/Marks.kt": {
+    "mtime": 1796206090.1126373,
+    "seen": 1797423678.9192286,
+    "ast_hash": "81b564a30a385670957992e5f63022cb",
+    "semantic_hash": "81b564a30a385670957992e5f63022cb"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/ResearchApp.kt": {
+    "mtime": 1796206090.1126373,
+    "seen": 1797423678.9192307,
+    "ast_hash": "d2c168be1f83bd0d5a02832ee2b659d3",
+    "semantic_hash": "d2c168be1f83bd0d5a02832ee2b659d3"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/SettingsActivity.kt": {
+    "mtime": 1796206090.1131494,
+    "seen": 1797423678.9192326,
+    "ast_hash": "5044cacf0974ec774fc84f35fa47ee02",
+    "semantic_hash": "5044cacf0974ec774fc84f35fa47ee02"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/SetupActivity.kt": {
+    "mtime": 1797400302.0577247,
+    "seen": 1797423678.919234,
+    "ast_hash": "cc45f7b830beb61d10d43c30ad2cdfb5",
+    "semantic_hash": "cc45f7b830beb61d10d43c30ad2cdfb5"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/SummaryActivity.kt": {
+    "mtime": 1797400302.0587246,
+    "seen": 1797423678.9192362,
+    "ast_hash": "b3ff1dbff2d36e2bfebeb937cbd03df0",
+    "semantic_hash": "b3ff1dbff2d36e2bfebeb937cbd03df0"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/TaskActivity.kt": {
+    "mtime": 1797400302.0597267,
+    "seen": 1797423678.9192379,
+    "ast_hash": "f309960b16c87b8d9200f658f905ffcd",
+    "semantic_hash": "f309960b16c87b8d9200f658f905ffcd"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/Ui.kt": {
+    "mtime": 1796206090.1156645,
+    "seen": 1797423678.9192395,
+    "ast_hash": "440a4e450692ffba555919423c7fada9",
+    "semantic_hash": "440a4e450692ffba555919423c7fada9"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/CardSwipeTask.kt": {
+    "mtime": 1796206090.1156645,
+    "seen": 1797423678.9192414,
+    "ast_hash": "07921a66283fa369b20942f923e6b551",
+    "semantic_hash": "07921a66283fa369b20942f923e6b551"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/Fake.kt": {
+    "mtime": 1796206090.1166732,
+    "seen": 1797423678.9192433,
+    "ast_hash": "7edbd4ff2b0369226b5fb9ac3e80d4c2",
+    "semantic_hash": "7edbd4ff2b0369226b5fb9ac3e80d4c2"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/FakeTransferTask.kt": {
+    "mtime": 1796206090.1166732,
+    "seen": 1797423678.919245,
+    "ast_hash": "926f5c1d85ec9f7915822455ed55b27d",
+    "semantic_hash": "926f5c1d85ec9f7915822455ed55b27d"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/FreeUseTask.kt": {
+    "mtime": 1797400302.061238,
+    "seen": 1797423678.9192467,
+    "ast_hash": "cbdb461849ef184e5e2c36b855930d7c",
+    "semantic_hash": "cbdb461849ef184e5e2c36b855930d7c"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/ListScrollTask.kt": {
+    "mtime": 1796206090.1186733,
+    "seen": 1797423678.919249,
+    "ast_hash": "48d658d284a80f851eb48ba5841da9a2",
+    "semantic_hash": "48d658d284a80f851eb48ba5841da9a2"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/PinEntryTask.kt": {
+    "mtime": 1797400302.063248,
+    "seen": 1797423678.919251,
+    "ast_hash": "3e5025d75c06e130a1cb476869a21f3b",
+    "semantic_hash": "3e5025d75c06e130a1cb476869a21f3b"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/TapTargetsTask.kt": {
+    "mtime": 1796206090.1186733,
+    "seen": 1797423678.9192524,
+    "ast_hash": "cba75a1e370da0242e96696827cc3eb9",
+    "semantic_hash": "cba75a1e370da0242e96696827cc3eb9"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/TargetGameTask.kt": {
+    "mtime": 1797400302.0642474,
+    "seen": 1797423678.9192545,
+    "ast_hash": "c033a9702082d571915e50d33a7b0738",
+    "semantic_hash": "c033a9702082d571915e50d33a7b0738"
+  },
+  "android/research-app/src/main/java/io/humansignal/research/tasks/TextEntryTask.kt": {
+    "mtime": 1797400302.0652645,
+    "seen": 1797423678.9192562,
+    "ast_hash": "3afb5a45a7a759c4cd20ec884ff832fd",
+    "semantic_hash": "3afb5a45a7a759c4cd20ec884ff832fd"
+  },
+  "android/sdk/build.gradle.kts": {
+    "mtime": 1797400302.067246,
+    "seen": 1797423678.919258,
+    "ast_hash": "0648fe9b8c2c46f83144a044589aa078",
+    "semantic_hash": "0648fe9b8c2c46f83144a044589aa078"
+  },
+  "android/sdk/src/androidTest/java/io/humansignal/sdk/RobustnessTest.kt": {
+    "mtime": 1796206090.1277065,
+    "seen": 1797423678.9192595,
+    "ast_hash": "f8c26b5f655d167d852f0ca5b55883e4",
+    "semantic_hash": "f8c26b5f655d167d852f0ca5b55883e4"
+  },
+  "android/sdk/src/androidTest/java/io/humansignal/sdk/SdkInstrumentedTest.kt": {
+    "mtime": 1796206090.1292152,
+    "seen": 1797423678.9192617,
+    "ast_hash": "9ea2c5648b42111d290fd95680dc8307",
+    "semantic_hash": "9ea2c5648b42111d290fd95680dc8307"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/HumanSignal.kt": {
+    "mtime": 1797400302.0682476,
+    "seen": 1797423678.9192631,
+    "ast_hash": "e415890b487ea3d4fda7e8036124a96c",
+    "semantic_hash": "e415890b487ea3d4fda7e8036124a96c"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/Models.kt": {
+    "mtime": 1797400302.0702453,
+    "seen": 1797423678.919265,
+    "ast_hash": "340a1a17673587af4378a8bcc5a98301",
+    "semantic_hash": "340a1a17673587af4378a8bcc5a98301"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/SecureKeypadView.kt": {
+    "mtime": 1796206090.1332223,
+    "seen": 1797423678.9192667,
+    "ast_hash": "6f8619a3e24346ecabc683575761ce87",
+    "semantic_hash": "6f8619a3e24346ecabc683575761ce87"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/ApiClient.kt": {
+    "mtime": 1796206090.1342235,
+    "seen": 1797423678.9192684,
+    "ast_hash": "2d5f1b62dfeb41620edef74848d49ac9",
+    "semantic_hash": "2d5f1b62dfeb41620edef74848d49ac9"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/Chunk.kt": {
+    "mtime": 1796206090.1342235,
+    "seen": 1797423678.91927,
+    "ast_hash": "3f2d1bf06690e38724ff051f0737c9f8",
+    "semantic_hash": "3f2d1bf06690e38724ff051f0737c9f8"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/Clock.kt": {
+    "mtime": 1796206090.1352234,
+    "seen": 1797423678.9192717,
+    "ast_hash": "14dc52803cc8d3d380262d0f98788766",
+    "semantic_hash": "14dc52803cc8d3d380262d0f98788766"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/ClockTest.kt": {
+    "mtime": 1796206090.1357276,
+    "seen": 1797423678.9192734,
+    "ast_hash": "54c458baec18d563c92e0791261fee60",
+    "semantic_hash": "54c458baec18d563c92e0791261fee60"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/Crypto.kt": {
+    "mtime": 1796206090.1367323,
+    "seen": 1797423678.919275,
+    "ast_hash": "d9405b257cca9df272c4c492963a006b",
+    "semantic_hash": "d9405b257cca9df272c4c492963a006b"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/DeviceCollector.kt": {
+    "mtime": 1796206090.1367323,
+    "seen": 1797423678.9192767,
+    "ast_hash": "9c746fc45a7044decf88260c8942f8d7",
+    "semantic_hash": "9c746fc45a7044decf88260c8942f8d7"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/Json.kt": {
+    "mtime": 1796206090.1377382,
+    "seen": 1797423678.9192784,
+    "ast_hash": "debcf236b10fa7f4e26ac18866a2892c",
+    "semantic_hash": "debcf236b10fa7f4e26ac18866a2892c"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/LocalStore.kt": {
+    "mtime": 1796206090.1377382,
+    "seen": 1797423678.9192803,
+    "ast_hash": "1c5f68887fd69b23670ac30c5696e4b6",
+    "semantic_hash": "1c5f68887fd69b23670ac30c5696e4b6"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/SensorCollector.kt": {
+    "mtime": 1797400302.071249,
+    "seen": 1797423678.919282,
+    "ast_hash": "c6779efe885733868d233d2941196e50",
+    "semantic_hash": "c6779efe885733868d233d2941196e50"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/SessionRecorder.kt": {
+    "mtime": 1797400300.8500621,
+    "seen": 1797423678.9192836,
+    "ast_hash": "1f3830b2d2224187e1c6c7cf8c1eeb39",
+    "semantic_hash": "1f3830b2d2224187e1c6c7cf8c1eeb39"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/TextFieldWatcher.kt": {
+    "mtime": 1796206090.1397374,
+    "seen": 1797423678.919286,
+    "ast_hash": "0a3716f566e3c5f89e4cd3afbab9fec8",
+    "semantic_hash": "0a3716f566e3c5f89e4cd3afbab9fec8"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/TouchCollector.kt": {
+    "mtime": 1796206090.1407487,
+    "seen": 1797423678.9192882,
+    "ast_hash": "13f6d3af334d64372a110a6ade6545fc",
+    "semantic_hash": "13f6d3af334d64372a110a6ade6545fc"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/UploadEngine.kt": {
+    "mtime": 1797400302.0722806,
+    "seen": 1797423678.9192898,
+    "ast_hash": "e14d6eaa2e0ff021d2bc1b0356f3f10a",
+    "semantic_hash": "e14d6eaa2e0ff021d2bc1b0356f3f10a"
+  },
+  "android/sdk/src/main/java/io/humansignal/sdk/internal/UploadWorker.kt": {
+    "mtime": 1796206090.1417425,
+    "seen": 1797423678.9192917,
+    "ast_hash": "819c0f3f961ff4baf1786468888cafeb",
+    "semantic_hash": "819c0f3f961ff4baf1786468888cafeb"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/ChunkTest.kt": {
+    "mtime": 1796206090.1452396,
+    "seen": 1797423678.9192932,
+    "ast_hash": "f01fc1f1a6be0989508df530be4fa6e3",
+    "semantic_hash": "f01fc1f1a6be0989508df530be4fa6e3"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/ClockTest.kt": {
+    "mtime": 1796206090.1452396,
+    "seen": 1797423678.919295,
+    "ast_hash": "c29d7d592f4b260b9837b193fb0bde75",
+    "semantic_hash": "c29d7d592f4b260b9837b193fb0bde75"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/EncodePerfTest.kt": {
+    "mtime": 1797400300.8530674,
+    "seen": 1797423678.9192967,
+    "ast_hash": "22106f43cc8dc2206973ec5435d8309c",
+    "semantic_hash": "22106f43cc8dc2206973ec5435d8309c"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/JsonTest.kt": {
+    "mtime": 1796206090.146754,
+    "seen": 1797423678.9192986,
+    "ast_hash": "372c01fddc48454798ef6131e43f15eb",
+    "semantic_hash": "372c01fddc48454798ef6131e43f15eb"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/LiveApiContractTest.kt": {
+    "mtime": 1796206090.1477554,
+    "seen": 1797423678.9193003,
+    "ast_hash": "ff115c982e07271a1d5dcd5b6180cff3",
+    "semantic_hash": "ff115c982e07271a1d5dcd5b6180cff3"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/LocalStoreTest.kt": {
+    "mtime": 1796206090.1477554,
+    "seen": 1797423678.9193022,
+    "ast_hash": "b9c4ac63b5419c69bf91fceb1632fa39",
+    "semantic_hash": "b9c4ac63b5419c69bf91fceb1632fa39"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/M2UnitTest.kt": {
+    "mtime": 1796206090.148773,
+    "seen": 1797423678.919304,
+    "ast_hash": "7a321de33b486adece72b229a76bf340",
+    "semantic_hash": "7a321de33b486adece72b229a76bf340"
+  },
+  "android/sdk/src/test/java/io/humansignal/sdk/internal/UploadEngineTest.kt": {
+    "mtime": 1796206090.148773,
+    "seen": 1797423678.919306,
+    "ast_hash": "475bc0f3f639abc81441f43bb357743f",
+    "semantic_hash": "475bc0f3f639abc81441f43bb357743f"
+  },
+  "android/settings.gradle.kts": {
+    "mtime": 1796206090.1497743,
+    "seen": 1797423678.9193075,
+    "ast_hash": "38019d044f9ec277e7079d8dca84a3e8",
+    "semantic_hash": "38019d044f9ec277e7079d8dca84a3e8"
+  },
+  "api/package.json": {
+    "mtime": 1796206090.153769,
+    "seen": 1797423678.9193094,
+    "ast_hash": "88cf7f0c2c6b9de22a668fc75e6eb087",
+    "semantic_hash": "88cf7f0c2c6b9de22a668fc75e6eb087"
+  },
+  "api/scripts/a10-check.ts": {
+    "mtime": 1796206090.153769,
+    "seen": 1797423678.919311,
+    "ast_hash": "1885d60e0a91c6f278f477f02a586440",
+    "semantic_hash": "1885d60e0a91c6f278f477f02a586440"
+  },
+  "api/scripts/check-setup.ts": {
+    "mtime": 1796206090.1552749,
+    "seen": 1797423678.919313,
+    "ast_hash": "d3e195863f502959a58d763eb8a418b7",
+    "semantic_hash": "d3e195863f502959a58d763eb8a418b7"
+  },
+  "api/scripts/db-migrate.ts": {
+    "mtime": 1796206090.1552749,
+    "seen": 1797423678.9193144,
+    "ast_hash": "62262f869cedc0b9156ce3e4c506c9d1",
+    "semantic_hash": "62262f869cedc0b9156ce3e4c506c9d1"
+  },
+  "api/scripts/inspect-session.ts": {
+    "mtime": 1797400300.857059,
+    "seen": 1797423678.9193163,
+    "ast_hash": "1753f91346203cb37fa266639f3c6170",
+    "semantic_hash": "1753f91346203cb37fa266639f3c6170"
+  },
+  "api/scripts/key-create.ts": {
+    "mtime": 1796206090.1562822,
+    "seen": 1797423678.919318,
+    "ast_hash": "aabb1a0a0b8ede9854f8e5d9e5f69733",
+    "semantic_hash": "aabb1a0a0b8ede9854f8e5d9e5f69733"
+  },
+  "api/scripts/key-revoke.ts": {
+    "mtime": 1796206090.1572826,
+    "seen": 1797423678.9193196,
+    "ast_hash": "e3643f389ee774311838e5b8a83c369d",
+    "semantic_hash": "e3643f389ee774311838e5b8a83c369d"
+  },
+  "api/scripts/progress.ts": {
+    "mtime": 1796206090.1572826,
+    "seen": 1797423678.919321,
+    "ast_hash": "e6faa6b70d44212ae54227530feaa24a",
+    "semantic_hash": "e6faa6b70d44212ae54227530feaa24a"
+  },
+  "api/src/auth.ts": {
+    "mtime": 1796206090.1582813,
+    "seen": 1797423678.919323,
+    "ast_hash": "ee1ace4dbe65ca4c507dc670ed11f3e0",
+    "semantic_hash": "ee1ace4dbe65ca4c507dc670ed11f3e0"
+  },
+  "api/src/backend/index.ts": {
+    "mtime": 1796206090.1592808,
+    "seen": 1797423678.9193492,
+    "ast_hash": "b6d865f5760b6e21051c7b5420a0b960",
+    "semantic_hash": "b6d865f5760b6e21051c7b5420a0b960"
+  },
+  "api/src/backend/memory.ts": {
+    "mtime": 1796206090.1592808,
+    "seen": 1797423678.9193509,
+    "ast_hash": "d8c884cec8f9d10ed383cc2e01589f92",
+    "semantic_hash": "d8c884cec8f9d10ed383cc2e01589f92"
+  },
+  "api/src/backend/supabase.ts": {
+    "mtime": 1796206090.1602812,
+    "seen": 1797423678.9193523,
+    "ast_hash": "57ec3dad001c3b40ca47ca636d9fc9ef",
+    "semantic_hash": "57ec3dad001c3b40ca47ca636d9fc9ef"
+  },
+  "api/src/backend/types.ts": {
+    "mtime": 1796206090.1602812,
+    "seen": 1797423678.9193542,
+    "ast_hash": "d92b6091b2cde189ce4553663521baf6",
+    "semantic_hash": "d92b6091b2cde189ce4553663521baf6"
+  },
+  "api/src/config.ts": {
+    "mtime": 1796206090.1612816,
+    "seen": 1797423678.9193559,
+    "ast_hash": "f0689f4e578220d2a4367b5cc65b71a5",
+    "semantic_hash": "f0689f4e578220d2a4367b5cc65b71a5"
+  },
+  "api/src/createApp.ts": {
+    "mtime": 1796206090.1612816,
+    "seen": 1797423678.919358,
+    "ast_hash": "b60b8af4c814ec3676c627404434545f",
+    "semantic_hash": "b60b8af4c814ec3676c627404434545f"
+  },
+  "api/src/defaultConfig.ts": {
+    "mtime": 1797400302.0732448,
+    "seen": 1797423678.9193594,
+    "ast_hash": "287930af4289d6dd4456db898197c9fd",
+    "semantic_hash": "287930af4289d6dd4456db898197c9fd"
+  },
+  "api/src/errors.ts": {
+    "mtime": 1796206090.1627874,
+    "seen": 1797423678.9193614,
+    "ast_hash": "8843ce7845f4089d4099c2a69e96119d",
+    "semantic_hash": "8843ce7845f4089d4099c2a69e96119d"
+  },
+  "api/src/index.ts": {
+    "mtime": 1796206090.1627874,
+    "seen": 1797423678.9193628,
+    "ast_hash": "399f35411107bf4612901dc7adfb0dea",
+    "semantic_hash": "399f35411107bf4612901dc7adfb0dea"
+  },
+  "api/src/routes/admin.ts": {
+    "mtime": 1796206090.1637938,
+    "seen": 1797423678.9193647,
+    "ast_hash": "221ffcecb269d35da37707569748ebb0",
+    "semantic_hash": "221ffcecb269d35da37707569748ebb0"
+  },
+  "api/src/routes/app.ts": {
+    "mtime": 1796206090.1637938,
+    "seen": 1797423678.9193661,
+    "ast_hash": "2904b568373d1b5416e2304d36c6a8d9",
+    "semantic_hash": "2904b568373d1b5416e2304d36c6a8d9"
+  },
+  "api/src/schemas.ts": {
+    "mtime": 1796206090.1637938,
+    "seen": 1797423678.9193683,
+    "ast_hash": "87fc60a15cfc1ddb55a3f1bcd3239330",
+    "semantic_hash": "87fc60a15cfc1ddb55a3f1bcd3239330"
+  },
+  "api/src/server.ts": {
+    "mtime": 1796206090.1652997,
+    "seen": 1797423678.9193697,
+    "ast_hash": "7c4c432dc10204fcc94aced69659891c",
+    "semantic_hash": "7c4c432dc10204fcc94aced69659891c"
+  },
+  "api/src/util.ts": {
+    "mtime": 1796206090.1652997,
+    "seen": 1797423678.9193714,
+    "ast_hash": "981b40c6652d1178559fa17d9970f8bd",
+    "semantic_hash": "981b40c6652d1178559fa17d9970f8bd"
+  },
+  "api/test/api.test.ts": {
+    "mtime": 1797400302.07528,
+    "seen": 1797423678.9193728,
+    "ast_hash": "f49eb70acc69de18cef8d34517ad880f",
+    "semantic_hash": "f49eb70acc69de18cef8d34517ad880f"
+  },
+  "api/test/helpers.ts": {
+    "mtime": 1796206090.1663074,
+    "seen": 1797423678.9193747,
+    "ast_hash": "cc412f7af5d55840685a2e4e445648b3",
+    "semantic_hash": "cc412f7af5d55840685a2e4e445648b3"
+  },
+  "api/tsconfig.build.json": {
+    "mtime": 1796206090.167314,
+    "seen": 1797423678.9193764,
+    "ast_hash": "31e5974a7f697907ba62b89d9e4cd6cb",
+    "semantic_hash": "31e5974a7f697907ba62b89d9e4cd6cb"
+  },
+  "api/tsconfig.json": {
+    "mtime": 1796206090.168315,
+    "seen": 1797423678.9193778,
+    "ast_hash": "a1444306718f8ffaeb249d92bb36dcad",
+    "semantic_hash": "a1444306718f8ffaeb249d92bb36dcad"
+  },
+  "api/vitest.config.ts": {
+    "mtime": 1796206090.168315,
+    "seen": 1797423678.9193797,
+    "ast_hash": "29e05d7ddcdf1169db93de9cba2a28d3",
+    "semantic_hash": "29e05d7ddcdf1169db93de9cba2a28d3"
+  },
+  "postman/collections/AUTH_TOKEN/.resources/definition.yaml": {
+    "mtime": 1797406713.7367508,
+    "seen": 1797423678.9193816,
+    "ast_hash": "8a60412e1ff8715786f43cc2cfb00c03",
+    "semantic_hash": "8a60412e1ff8715786f43cc2cfb00c03"
+  },
+  "postman/collections/AUTH_TOKEN/.resources/getDeviceID.resources/examples/-deviceidlist-4294.example.yaml": {
+    "mtime": 1797406713.2778254,
+    "seen": 1797423678.9193833,
+    "ast_hash": "5895121c9fb0cd730392bb6d57edb55d",
+    "semantic_hash": "5895121c9fb0cd730392bb6d57edb55d"
+  },
+  "postman/collections/AUTH_TOKEN/getDeviceID.request.yaml": {
+    "mtime": 1797407226.6951852,
+    "seen": 1797423678.9193864,
+    "ast_hash": "00b173f19590b63d3381fb0ed30ca716",
+    "semantic_hash": "00b173f19590b63d3381fb0ed30ca716"
+  },
+  "postman/collections/AUTH_TOKEN/passcheckUAT.request.yaml": {
+    "mtime": 1797407150.6041641,
+    "seen": 1797423678.919388,
+    "ast_hash": "964a34e99bb06f99f677fa24e8cd0522",
+    "semantic_hash": "964a34e99bb06f99f677fa24e8cd0522"
+  },
+  "postman/collections/AUTH_TOKEN/validateUAT.request.yaml": {
+    "mtime": 1797406713.1934316,
+    "seen": 1797423678.9193897,
+    "ast_hash": "07588b07fd286bc96637c800cf469e0b",
+    "semantic_hash": "07588b07fd286bc96637c800cf469e0b"
+  },
+  "postman/collections/New Collection/.resources/definition.yaml": {
+    "mtime": 1797403361.0130918,
+    "seen": 1797423678.9193914,
+    "ast_hash": "d490290d42852ef4e43359111f8ba569",
+    "semantic_hash": "d490290d42852ef4e43359111f8ba569"
+  },
+  "postman/environments/MyEnvironment.environment.yaml": {
+    "mtime": 1797420835.840227,
+    "seen": 1797423678.919393,
+    "ast_hash": "029169cd847e54489a559823ea4faaca",
+    "semantic_hash": "029169cd847e54489a559823ea4faaca"
+  },
+  "postman/globals/workspace.globals.yaml": {
+    "mtime": 1797402708.6811435,
+    "seen": 1797423678.9193945,
+    "ast_hash": "a255bf3fa7e8762ed256d17832966a3f",
+    "semantic_hash": "a255bf3fa7e8762ed256d17832966a3f"
+  },
+  "tools/acceptance/a5_background.py": {
+    "mtime": 1796206090.1723053,
+    "seen": 1797423678.9193962,
+    "ast_hash": "0b2aa9b46addfde7957aa39ae9643c3f",
+    "semantic_hash": "0b2aa9b46addfde7957aa39ae9643c3f"
+  },
+  "tools/bots/adb_bot.py": {
+    "mtime": 1797400302.0802455,
+    "seen": 1797423678.9193978,
+    "ast_hash": "8ce973bd3311f7bce3e73a52ef718706",
+    "semantic_hash": "8ce973bd3311f7bce3e73a52ef718706"
+  },
+  "tools/bots/appium_bot.py": {
+    "mtime": 1797400302.0812485,
+    "seen": 1797423678.9193995,
+    "ast_hash": "6080404c7dde7ce224c7590f0e712add",
+    "semantic_hash": "6080404c7dde7ce224c7590f0e712add"
+  },
+  "tools/bots/injector/Injector.java": {
+    "mtime": 1796206090.1764936,
+    "seen": 1797423678.919401,
+    "ast_hash": "6c4ac7119a77af6376017ff4c53dd686",
+    "semantic_hash": "6c4ac7119a77af6376017ff4c53dd686"
+  },
+  "tools/bots/injector/build.sh": {
+    "mtime": 1796206090.1764936,
+    "seen": 1797423678.9194026,
+    "ast_hash": "ca30b6b41813cd6d30174ebe188a1e4b",
+    "semantic_hash": "ca30b6b41813cd6d30174ebe188a1e4b"
+  },
+  "api/package-lock.json": {
+    "mtime": 1796206090.1527576,
+    "seen": 1797423678.919404,
+    "ast_hash": "976860ba00721c3f49aa7a270b8a4cef",
+    "semantic_hash": "976860ba00721c3f49aa7a270b8a4cef"
+  }
+}

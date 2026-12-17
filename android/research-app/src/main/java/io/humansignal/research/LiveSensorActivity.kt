@@ -82,7 +82,7 @@ class LiveSensorActivity : AppCompatActivity() {
         root.addView(table)
         footer = mono(13f).also { root.addView(it) }
 
-        setContentView(ScrollView(this).apply { addView(root, MATCH_PARENT, WRAP_CONTENT) })
+        setContentViewWithSystemBars(ScrollView(this).apply { addView(root, MATCH_PARENT, WRAP_CONTENT) })
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

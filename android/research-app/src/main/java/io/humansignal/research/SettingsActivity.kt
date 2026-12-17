@@ -17,7 +17,7 @@ class SettingsActivity : AppCompatActivity() {
         val kid = check(R.id.settings_record_key_identity, "settings_record_key_identity",
             "Tuş kimliğini kaydet (yalnızca SAHTE PIN görevleri)", p.recordKeyIdentity)
 
-        setContentView(scroll(column {
+        setContentViewWithSystemBars(scroll(column {
             add(title("Ayarlar"))
             add(label("API adresi")); add(url)
             add(label("API anahtarı (uygulama rolü)")); add(key)

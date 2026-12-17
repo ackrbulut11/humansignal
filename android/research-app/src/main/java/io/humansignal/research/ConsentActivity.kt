@@ -28,7 +28,7 @@ class ConsentActivity : AppCompatActivity() {
         abroad.setOnCheckedChangeListener { _, _ -> update() }
         update()
 
-        setContentView(scroll(column {
+        setContentViewWithSystemBars(scroll(column {
             add(TextView(this@ConsentActivity).apply { this.text = renderMarkdown(text); textSize = 15f })
             add(label("Rıza metni sürümü: ${AppPrefs.CONSENT_VERSION}", 12f))
             add(general); add(abroad); add(accept)

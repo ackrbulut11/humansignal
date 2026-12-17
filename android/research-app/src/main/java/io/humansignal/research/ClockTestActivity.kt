@@ -40,7 +40,7 @@ class ClockTestActivity : AppCompatActivity() {
             setOnClickListener { start() }
             id = R.id.clock_test_restart
         }
-        setContentView(LinearLayout(this).apply {
+        setContentViewWithSystemBars(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(restart)
             addView(info, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 182231bf-e87a-4489-8d02-1fa8261cedce
+
+cloudResources:
+  collections:
+    ../postman/collections/AUTH_TOKEN: 8f26d21a-0c9a-4270-90f1-64a26a762cc0
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

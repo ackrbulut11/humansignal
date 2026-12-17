@@ -1,0 +1,5 @@
+$kind: collection
+auth:
+  - id: 75123c7d-cccc-45d0-9468-3bed4cf3bf34
+    type: bearer
+    name: Bearer Token

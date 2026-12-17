@@ -1,0 +1,31 @@
+$kind: http-request
+url: https://eservicetest.albarakaturk.com.tr:10370/ocf-mobilebranch-service/mobilebranch/v6/cache/customer/all/validate
+method: POST
+headers:
+  - key: Content-Type
+    value: application/x-www-form-urlencoded
+  - key: Accept
+    value: application/json
+  - key: x-auth-token
+    value: "{{xAuthToken}}"
+  - key: ""
+    value: ""
+    disabled: true
+body:
+  type: urlencoded
+  content:
+    code: "666666"
+auth:
+  type: basic
+  credentials:
+    username: ocf-auth
+    password: "{{auth_password_0cf6}}"
+scripts:
+  - type: afterResponse
+    code: "var jsonData = pm.response.json();\r
+
+      var accessToken = jsonData.token.access_token;\r
+
+      pm.environment.set(\"accessToken\", accessToken);\r\n"
+    language: text/javascript
+order: 3000

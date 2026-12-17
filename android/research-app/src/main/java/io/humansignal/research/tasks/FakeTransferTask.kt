@@ -92,13 +92,18 @@ class FakeTransferTask : Task("t6", "fake_transfer", "Sahte para transferi", 3) 
         step("pin")
         host.setInstruction("İşlemi onaylamak için sahte PIN'i girin.")
         pinPad(container, "t6_pin", pin, R.id.task_t6_pin_display, "task_t6_pin_display", R.id.task_t6_keypad) { entered ->
+            val wrongPin = entered != pin
+            val wrongRecipient = chosen != recipient
+            val wrongAmount = Fake.norm(typedAmount) != Fake.norm(amount)
+            val wrongDesc = typedDesc.isNotBlank() && Fake.norm(typedDesc) != Fake.norm(desc)
             val result = when {
-                entered != pin -> "wrong_pin"
-                chosen != recipient -> "wrong_recipient"
-                Fake.norm(typedAmount) != Fake.norm(amount) -> "wrong_amount"
-                Fake.norm(typedDesc) != Fake.norm(desc) -> "wrong_desc"
+                wrongPin -> "wrong_pin"
+                wrongRecipient -> "wrong_recipient"
+                wrongAmount -> "wrong_amount"
+                wrongDesc -> "wrong_desc"
                 else -> "ok"
             }
+            if (wrongPin || wrongRecipient || wrongDesc) showIncorrectEntryWarning(container.context)
             host.trialEnded(result)
         }
     }

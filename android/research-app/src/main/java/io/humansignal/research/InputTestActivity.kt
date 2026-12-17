@@ -55,7 +55,7 @@ class InputTestActivity : AppCompatActivity() {
             }
         }
 
-        setContentView(LinearLayout(this).apply {
+        setContentViewWithSystemBars(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
             addView(TextView(this@InputTestActivity).apply { text = "Sistem klavyesi alanı (yalnızca uzunluk/zaman kaydedilir)" })

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.InputFilter
 import android.text.InputType
 import android.view.View
+import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
 import java.io.IOException
@@ -30,6 +31,9 @@ import kotlinx.coroutines.launch
 /** Oturum Kurulumu (§4.2 madde 3): etiket, katılımcı, ilk oturum bilgisi, ortam. */
 class SetupActivity : AppCompatActivity() {
     private lateinit var prefs: AppPrefs
+    private lateinit var startButton: Button
+    private var checkedUsername: String? = null
+    private var participantIsNew: Boolean? = null
     // Yalnızca bu ekranın ömrü boyunca bellekte durur; diske yazılmaz.
     private var sessionCode: String? = null
 
@@ -43,14 +47,6 @@ class SetupActivity : AppCompatActivity() {
         val botBox = column(0)
         val humanBox = column(0)
         val firstBox = column(0)
-
-        val kind = radios(R.id.setup_label_kind, "setup_label_kind", listOf("İnsan" to Label.Kind.HUMAN, "Bot" to Label.Kind.BOT)) { k ->
-            botBox.visibility = if (k == Label.Kind.BOT) View.VISIBLE else View.GONE
-            humanBox.visibility = if (k == Label.Kind.HUMAN) View.VISIBLE else View.GONE
-        }
-        val tool = spinner(R.id.setup_bot_tool, "setup_bot_tool", BotTool.entries.map { it.wire to it })
-        val host = spinner(R.id.setup_bot_host, "setup_bot_host", BotHost.entries.map { it.wire to it })
-        botBox.apply { add(label("Bot aracı")); add(tool); add(label("Host")); add(host); visibility = View.GONE }
 
         val username = input(R.id.setup_participant_code, "setup_participant_code", "Kullanıcı ID", InputType.TYPE_CLASS_TEXT, "")
         username.filters = arrayOf(
@@ -71,17 +67,79 @@ class SetupActivity : AppCompatActivity() {
             add(label("Cinsiyet", 13f)); add(gender)
             visibility = View.GONE
         }
+        val participantStatus = label("", 13f).apply {
+            id = R.id.setup_participant_status
+            contentDescription = "setup_participant_status"
+            visibility = View.GONE
+        }
+        var lookupInProgressFor: String? = null
+        lateinit var checkParticipantButton: Button
+        checkParticipantButton = button(
+            R.id.setup_participant_check,
+            "setup_participant_check",
+            "ID'yi kontrol et",
+        ) {
+            val currentUsername = username.text.toString().trim().lowercase(Locale.ROOT)
+            if (!AppPrefs.USERNAME_RE.matches(currentUsername)) {
+                toast("Kullanıcı ID'si 1–20 karakter olmalı (harf, rakam, . _ -)")
+                return@button
+            }
+            checkedUsername = null
+            participantIsNew = null
+            firstBox.visibility = View.GONE
+            participantStatus.text = "Kullanıcı kaydı kontrol ediliyor…"
+            participantStatus.visibility = View.VISIBLE
+            startButton.isEnabled = false
+            checkParticipantButton.isEnabled = false
+            lookupInProgressFor = currentUsername
+            lifecycleScope.launch {
+                try {
+                    val exists = HumanSignal.participantExists(currentUsername)
+                    val latestUsername = username.text.toString().trim().lowercase(Locale.ROOT)
+                    if (latestUsername != currentUsername) return@launch
+                    checkedUsername = currentUsername
+                    participantIsNew = !exists
+                    firstBox.visibility = if (exists) View.GONE else View.VISIBLE
+                    participantStatus.text = if (exists) {
+                        "Kayıtlı katılımcı. İlk oturum bilgileri atlandı."
+                    } else {
+                        "Yeni katılımcı. İlk oturum bilgilerini aşağıda doldurun."
+                    }
+                    startButton.isEnabled = true
+                } catch (e: ApiRequestException) {
+                    participantStatus.text = "Kayıt kontrol edilemedi. Tekrar deneyin."
+                    popup("Katılımcı kontrol edilemedi", explain(e))
+                } catch (e: IOException) {
+                    participantStatus.text = "Kayıt kontrol edilemedi. Tekrar deneyin."
+                    popup("Bağlantı hatası", "Sunucuya ulaşılamadı: ${e.message}\n\nBağlantınızı kontrol edip tekrar deneyin.")
+                } catch (e: Exception) {
+                    participantStatus.text = "Kayıt kontrol edilemedi. Tekrar deneyin."
+                    popup("Katılımcı kontrol edilemedi", e.message ?: e.javaClass.simpleName)
+                } finally {
+                    if (lookupInProgressFor == currentUsername) {
+                        lookupInProgressFor = null
+                        checkParticipantButton.isEnabled = true
+                    }
+                }
+            }
+        }
+        val kind = radios(R.id.setup_label_kind, "setup_label_kind", listOf("İnsan" to Label.Kind.HUMAN, "Bot" to Label.Kind.BOT)) { k ->
+            botBox.visibility = if (k == Label.Kind.BOT) View.VISIBLE else View.GONE
+            humanBox.visibility = if (k == Label.Kind.HUMAN) View.VISIBLE else View.GONE
+            startButton.isEnabled = k == Label.Kind.BOT ||
+                (checkedUsername == username.text.toString().trim().lowercase(Locale.ROOT) && participantIsNew != null)
+        }
+        val tool = spinner(R.id.setup_bot_tool, "setup_bot_tool", BotTool.entries.map { it.wire to it })
+        val host = spinner(R.id.setup_bot_host, "setup_bot_host", BotHost.entries.map { it.wire to it })
+        botBox.apply { add(label("Bot aracı")); add(tool); add(label("Host")); add(host); visibility = View.GONE }
         // Katılımcı kodu oturuma özgüdür: oturum başlayınca sunucudan alınır, Özet ekranında gösterilir.
         val codeView = label("Katılımcı kodu: oturum başlayınca atanır", 15f)
         codeView.contentDescription = "setup_participant_code_display"
-        username.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) { firstBox.visibility = View.GONE }
-            override fun afterTextChanged(s: android.text.Editable?) {}
-        })
         humanBox.apply {
             add(codeView)
-            add(label("Kullanıcı ID (en çok 20 karakter)")); add(username); add(firstBox); visibility = View.GONE
+            add(label("Kullanıcı ID (en çok 20 karakter)")); add(username)
+            add(checkParticipantButton); add(participantStatus); add(firstBox)
+            visibility = View.GONE
         }
 
         val placement = radios(R.id.setup_placement, "setup_placement",
@@ -91,18 +149,39 @@ class SetupActivity : AppCompatActivity() {
         val hands = radios(R.id.setup_hands, "setup_hands",
             listOf("Tek el (sol)" to Hands.ONE_LEFT, "Tek el (sağ)" to Hands.ONE_RIGHT, "İki el" to Hands.TWO))
 
-        setContentView(scroll(column {
+        startButton = button(R.id.setup_start, "setup_start", "Oturumu başlat") {
+            start(kind.picked(), tool.pickedValue(), host.pickedValue(), username.text.toString().trim().lowercase(Locale.ROOT),
+                handed.picked(), age.pickedValue(), gender.pickedValue(), placement.picked(), posture.picked(), hands.picked())
+        }.apply { isEnabled = false }
+        username.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {
+                val currentUsername = s.toString().trim().lowercase(Locale.ROOT)
+                if (checkedUsername != null && checkedUsername != currentUsername) {
+                    checkedUsername = null
+                    participantIsNew = null
+                    firstBox.visibility = View.GONE
+                    handed.clearCheck()
+                    age.setSelection(0)
+                    gender.setSelection(0)
+                    participantStatus.text = "Kullanıcı ID değişti. Yeniden kontrol edin."
+                    participantStatus.visibility = View.VISIBLE
+                    startButton.isEnabled = kind.picked<Label.Kind>() == Label.Kind.BOT
+                } else if (lookupInProgressFor != null && lookupInProgressFor != currentUsername) {
+                    participantStatus.text = "Kullanıcı ID değişti. Kontrol tamamlanınca tekrar deneyin."
+                }
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+
+        setContentViewWithSystemBars(scroll(column {
             add(title("Oturum Kurulumu"))
             add(label("Etiket")); add(kind)
             add(botBox); add(humanBox)
             add(label("Telefonun konumu")); add(placement)
             add(label("Duruş")); add(posture)
             add(label("El kullanımı")); add(hands)
-            add(button(R.id.setup_start, "setup_start", "Oturumu başlat") {
-                start(kind.picked(), tool.pickedValue(), host.pickedValue(), username.text.toString().trim().lowercase(Locale.ROOT),
-                    handed.picked(), age.pickedValue(), gender.pickedValue(), placement.picked(), posture.picked(), hands.picked(),
-                    firstBox)
-            })
+            add(startButton)
             add(label("Geliştirici", 13f))
             add(row {
                 add(button(R.id.dev_live_sensor, "dev_live_sensor", "Canlı Sensör") { startActivity(Intent(this@SetupActivity, LiveSensorActivity::class.java)) },
@@ -117,27 +196,23 @@ class SetupActivity : AppCompatActivity() {
 
     private fun start(
         kind: Label.Kind?, tool: BotTool, host: BotHost, username: String, handed: Handedness?, age: AgeRange?, gender: String?,
-        placement: Placement?, posture: Posture?, hands: Hands?, firstBox: View,
+        placement: Placement?, posture: Posture?, hands: Hands?,
     ) {
         if (kind == null) return toast("Etiket seçin")
         val isHuman = kind == Label.Kind.HUMAN
         if (isHuman && !AppPrefs.USERNAME_RE.matches(username)) return toast("Kullanıcı ID'si 1–20 karakter olmalı (harf, rakam, . _ -)")
+        if (isHuman && checkedUsername != username) return toast("Önce kullanıcı ID'sini kontrol edin")
         // Bot oturumlarında ortam alanları boş bırakılabilir → "other"/"na".
         if (isHuman && (placement == null || posture == null || hands == null)) return toast("Ortam bilgilerini doldurun")
+        val firstSession = isHuman && participantIsNew == true
+        if (firstSession) {
+            if (handed == null) return toast("El tercihini seçin")
+            if (age == null) return toast("Yaş aralığını seçin")
+            if (gender == null) return toast("Cinsiyeti seçin")
+        }
 
         lifecycleScope.launch {
             try {
-                // Kullanıcı ID'sinin kaydı yoksa ilk oturumdur: demografik bilgi istenir. Kod her oturumda yenidir.
-                val firstSession = isHuman && !HumanSignal.participantExists(username)
-                if (firstSession) {
-                    if (firstBox.visibility != View.VISIBLE) {
-                        firstBox.visibility = View.VISIBLE
-                        return@launch toast("Yeni kullanıcı: katılımcı bilgilerini doldurup tekrar başlatın")
-                    }
-                    if (handed == null) return@launch toast("El tercihini seçin")
-                    if (age == null) return@launch toast("Yaş aralığını seçin")
-                    if (gender == null) return@launch toast("Cinsiyeti seçin")
-                }
                 val meta = SessionMeta(
                     participantUsername = if (isHuman) username else null,
                     participantCode = if (isHuman) obtainCode() else null,

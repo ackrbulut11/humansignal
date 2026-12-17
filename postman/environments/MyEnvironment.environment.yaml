@@ -1,0 +1,10 @@
+name: MyEnvironment
+values:
+  - key: kullaniciId
+    value: ''
+  - key: deviceId
+    value: ''
+  - key: xAuthToken
+    value: ''
+  - key: accessToken
+    value: ''

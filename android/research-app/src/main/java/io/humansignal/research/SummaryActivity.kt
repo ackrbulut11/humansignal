@@ -24,7 +24,7 @@ class SummaryActivity : AppCompatActivity() {
         val upload = TextView(this).apply {
             id = R.id.summary_upload; contentDescription = "summary_upload"; textSize = 17f; setPadding(0, dp(12), 0, dp(12))
         }
-        setContentView(scroll(column {
+        setContentViewWithSystemBars(scroll(column {
             add(title("Oturum tamamlandı"))
             add(body); add(upload)
             add(button(R.id.summary_new_session, "summary_new_session", "Yeni oturum") {

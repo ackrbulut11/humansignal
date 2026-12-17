@@ -25,9 +25,9 @@ adb -s <SERİ_NO> install -r research-app/build/outputs/apk/debug/research-app-d
 ## İnsan oturumu (katılımcı başına ~10 dk)
 
 1. Rıza ekranı katılımcıya okutulur; iki kutuyu **katılımcı** işaretler.
-2. **Oturum Kurulumu:** Etiket **İnsan** · yeni katılımcı için uygulamanın sunucudan aldığı kod; önceki katılımcıysa
-   aynı kodu girin (oturumları aynı katılımcıda birikir) · ilk oturumda el tercihi / yaş aralığı (zorunlu, "Seçiniz" bırakılamaz) / (isteğe bağlı) cinsiyet ·
-   telefonun konumu, duruş, el kullanımı **gerçekte nasılsa** öyle seçilir.
+2. **Oturum Kurulumu:** Etiket **İnsan** → Kullanıcı ID'sini girip **ID'yi kontrol et**'e basın. Kayıtlı katılımcıda
+   ilk oturum bilgileri atlanır; yeni katılımcıda el tercihi / yaş aralığı ("Seçiniz" bırakılamaz) / cinsiyet alanları
+   aynı ekranda açılır. Ardından telefonun konumu, duruş ve el kullanımı **gerçekte nasılsa** öyle seçilir; **Oturumu başlat**'a basın.
 3. Görevler T1 → T2 → T3 → T8 → T4 → T5 → T6 → T7 sırayla; katılımcı bir görevi istemezse **Atla**. Üst sağdaki sayaç
    (ör. "4/8") hangi görevde olunduğunu gösterir.
 4. **Özet** ekranında "✓ Tüm veriler yüklendi" görünmeden telefonu bir sonraki kişiye vermeyin

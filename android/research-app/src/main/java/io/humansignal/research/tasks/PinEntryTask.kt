@@ -1,9 +1,11 @@
 package io.humansignal.research.tasks
 
+import android.content.Context
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import io.humansignal.research.R
 import io.humansignal.research.Task
 import io.humansignal.research.add
@@ -11,6 +13,18 @@ import io.humansignal.research.column
 import io.humansignal.research.dp
 import io.humansignal.sdk.KeyClass
 import io.humansignal.sdk.SecureKeypadView
+
+internal fun showIncorrectEntryWarning(context: Context) {
+    Toast.makeText(
+        context,
+        "Lütfen görevleri dikkatlice yapıp ekranda gösterilen sahte bilgileri girin.",
+        Toast.LENGTH_LONG,
+    ).show()
+}
+
+internal fun showRequiredFieldWarning(context: Context, field: String) {
+    Toast.makeText(context, "$field boş bırakılamaz.", Toast.LENGTH_SHORT).show()
+}
 
 /** Tek bir PIN girişi görünümü (T4 ve T6'da ortak). */
 internal fun pinPad(
@@ -31,7 +45,11 @@ internal fun pinPad(
             when (k.keyClass) {
                 KeyClass.DIGIT -> if (entered.length < 8) entered.append(k.digit)
                 KeyClass.DELETE -> if (entered.isNotEmpty()) entered.setLength(entered.length - 1)
-                KeyClass.SUBMIT -> onSubmit(entered.toString())
+                KeyClass.SUBMIT -> if (entered.isEmpty()) {
+                    showRequiredFieldWarning(ctx, "PIN")
+                } else {
+                    onSubmit(entered.toString())
+                }
             }
             dots.text = "●".repeat(entered.length).ifEmpty { " " }
         }
@@ -70,7 +88,9 @@ class PinEntryTask : Task("t4", "pin_entry", "PIN girişi", 10) {
         }
         host.setInstruction("Gösterilen sahte PIN'i girip ✓'ye basın.")
         val v = pinPad(container, "pin", pin, R.id.task_t4_pin_display, "task_t4_pin_display", R.id.task_t4_keypad) { entered ->
-            host.trialEnded(if (entered == pin) "ok" else "wrong", mapOf("len" to pin.length.toString(), "entered_len" to entered.length.toString(), "source" to source))
+            val correct = entered == pin
+            if (!correct) showIncorrectEntryWarning(container.context)
+            host.trialEnded(if (correct) "ok" else "wrong", mapOf("len" to pin.length.toString(), "entered_len" to entered.length.toString(), "source" to source))
         }
         v.post { host.trialStarted(mapOf("len" to pin.length.toString(), "source" to source)) }
     }

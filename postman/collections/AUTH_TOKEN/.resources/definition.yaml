@@ -1,0 +1,22 @@
+$kind: collection
+description: ""
+variables:
+  - key: kullaniciId
+    value: ""
+    disabled: false
+    secret: false
+  - key: deviceId
+    value: ""
+    disabled: false
+    secret: false
+  - key: xAuthToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: accessToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: auth_password_0cf6
+    secret: true
+    disabled: false

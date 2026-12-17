@@ -93,7 +93,7 @@ class TaskActivity : AppCompatActivity(), TaskHost {
             })
         }
 
-        setContentView(LinearLayout(this).apply {
+        setContentViewWithSystemBars(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
             addView(topRow, MATCH_PARENT, WRAP_CONTENT)

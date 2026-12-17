@@ -20,6 +20,10 @@ import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 /**
  * Programatik View yardımcıları. Görsel cila gerekmez (§4); önemli olan her etkileşimli öğenin sabit
@@ -41,6 +45,29 @@ fun Context.row(block: LinearLayout.() -> Unit = {}) = LinearLayout(this).apply 
 }
 
 fun Context.scroll(child: View) = ScrollView(this).apply { addView(child, MATCH_PARENT, WRAP_CONTENT) }
+
+fun AppCompatActivity.setContentViewWithSystemBars(root: View) {
+    WindowCompat.setDecorFitsSystemWindows(window, false)
+    val initialLeft = root.paddingLeft
+    val initialTop = root.paddingTop
+    val initialRight = root.paddingRight
+    val initialBottom = root.paddingBottom
+    ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+        val safe = insets.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+        )
+        val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+        view.setPadding(
+            initialLeft + safe.left,
+            initialTop + safe.top,
+            initialRight + safe.right,
+            initialBottom + maxOf(safe.bottom, ime.bottom),
+        )
+        insets
+    }
+    setContentView(root)
+    ViewCompat.requestApplyInsets(root)
+}
 
 fun Context.title(text: String) = TextView(this).apply {
     this.text = text

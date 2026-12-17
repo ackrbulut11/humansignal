@@ -73,12 +73,19 @@ class TextEntryTask : Task("t5", "text_entry", "Metin yazma", 3) {
             add(ctx.label("Tutar: $amount ₺").apply { id = R.id.task_t5_prompt_amount; contentDescription = "task_t5_prompt_amount" }); add(amountIn)
             add(ctx.label("Açıklama: $desc").apply { id = R.id.task_t5_prompt_desc; contentDescription = "task_t5_prompt_desc" }); add(descIn)
             add(ctx.button(R.id.task_t5_submit, "task_t5_submit", "Devam") {
+                val enteredIban = ibanIn.text.toString()
+                if (enteredIban.isBlank()) {
+                    showRequiredFieldWarning(ctx, "IBAN")
+                    return@button
+                }
+                val enteredDesc = descIn.text.toString()
                 // Hangi alanın tutmadığı kaydedilir (içerik değil, yalnızca alan adı).
                 val wrong = listOfNotNull(
-                    "iban".takeIf { Fake.norm(ibanIn.text.toString()) != Fake.norm(iban) },
+                    "iban".takeIf { Fake.norm(enteredIban) != Fake.norm(iban) },
                     "amount".takeIf { Fake.norm(amountIn.text.toString()) != Fake.norm(amount) },
-                    "desc".takeIf { Fake.norm(descIn.text.toString()) != Fake.norm(desc) },
+                    "desc".takeIf { enteredDesc.isNotBlank() && Fake.norm(enteredDesc) != Fake.norm(desc) },
                 )
+                if (wrong.any { it == "iban" || it == "desc" }) showIncorrectEntryWarning(ctx)
                 host.trialEnded(if (wrong.isEmpty()) "ok" else "mismatch", if (wrong.isEmpty()) emptyMap() else mapOf("fields" to wrong.joinToString("+")))
             })
         }
